@@ -23,16 +23,12 @@
 | 2    | Add Two Numbers                                | 49.7%      | Medium     | ✅ 4 ms Beats 50.44% (PARTIALLY SOLVED)
 | 24   | Swap Nodes in Pairs                            | 70.5%      | Medium     | ✅ 0 ms Beats 100.00%
 | 50   | Pow(x, n)                                      | 39.1%      | Medium     | ✅ 0 ms Beats 100.00%
-| 143  | Reorder List                                   | 66.6%      | Medium     | ✅ 4 ms Beats (PARTIALLY SOLVED)
-19.54%
-| 241  | Different Ways to Add Parentheses              | 73.8%      | Medium     |
-| 247  | Strobogrammatic Number II                      | 53.6%      | Medium     |
-| 255  | Verify Preorder Sequence in Binary Search Tree | 51.9%      | Medium     |
-| 390  | Elimination Game                               | 46.9%      | Medium     |
-| 394  | Decode String                                  | 63.4%      | Medium     |
-| 439  | Ternary Expression Parser                      | 62.8%      | Medium     |
-| 486  | Predict the Winner                             | 60.1%      | Medium     |
-| 544  | Output Contest Matches                         | 77.6%      | Medium     |
+| 143  | Reorder List                                   | 66.6%      | Medium     | ✅ 4 ms Beats 19.54% (PARTIALLY SOLVED)
+| 241  | Different Ways to Add Parentheses              | 73.8%      | Medium     | ✅ 4 ms Beats 30.91% 
+| 390  | Elimination Game                               | 46.9%      | Medium     | ✅ 3 ms Beats 70.73%
+| 394  | Decode String                                  | 63.4%      | Medium     | ✅ 0 ms Beats 100.00%
+| 486  | Predict the Winner                             | 60.1%      | Medium     | ✅ 674 ms Beats 5.36% (PARTIALLY SOLVED)
+| 544  | Output Contest Matches                         | 77.6%      | Medium     | ✅ 0 ms Beats 100.00%
 | 776  | Split BST                                      | 82.1%      | Medium     |
 | 779  | K-th Symbol in Grammar                         | 48.9%      | Medium     |
 | 894  | All Possible Full Binary Trees                 | 82.8%      | Medium     |
@@ -84,3 +80,32 @@ Kisi problem ko padhte waqt yeh 3 questions khud se poochho:
 3. Kya koi clear base case hai jahan answer directly mil jaata hai?
 
 Note: "Kya mai is problem ka smaller version solve karke current problem solve kar sakta hoon?"
+
+---
+
+## Problem-solving sequence
+
+1. Recursion identify karo
+
+Input aur expected output samajhne ke baad khud se poochho:
+- Kya original problem ko same type ke smaller subproblems mein divide kar sakta hoon?
+- Kya original problem ka answer, un smaller subproblems ke answers se bana sakta ho
+
+2. Base case identify karo
+
+Sabse chhota possible subproblem kya hai, jiska answer directly pata hai?
+
+3. Leap of Faith
+
+Ab assume karo ki recursive call smaller problem ka correct answer return karega.
+
+Khud se poochho:
+- Recursive function mujhe kya return karega?
+- Main us returned answer ka use karke current problem ka answer kaise banaunga?
+
+4. Recursive call aur progress
+- Recursive call mein kya pass karunga?
+- Har call mein problem smaller kaise hoga?
+- Kya eventually base case tak pahunchunga?
+
+---
