@@ -28,30 +28,26 @@
 | 390  | Elimination Game                               | 46.9%      | Medium     | ✅ 3 ms Beats 70.73%
 | 394  | Decode String                                  | 63.4%      | Medium     | ✅ 0 ms Beats 100.00%
 | 486  | Predict the Winner                             | 60.1%      | Medium     | ✅ 674 ms Beats 5.36% (PARTIALLY SOLVED)
-| 544  | Output Contest Matches                         | 77.6%      | Medium     | ✅ 0 ms Beats 100.00%
-| 776  | Split BST                                      | 82.1%      | Medium     |
-| 779  | K-th Symbol in Grammar                         | 48.9%      | Medium     |
-| 894  | All Possible Full Binary Trees                 | 82.8%      | Medium     |
-| 1265 | Print Immutable Linked List in Reverse         | 94.1%      | Medium     |
-| 1545 | Find Kth Bit in Nth Binary String              | 73.7%      | Medium     |
-| 1823 | Find the Winner of the Circular Game           | 82.4%      | Medium     |
-| 1922 | Count Good Numbers                             | 58.3%      | Medium     |
-| 1969 | Minimum Non-Zero Product of the Array Elements | 37.9%      | Medium     |
-| 2487 | Remove Nodes From Linked List                  | 75.4%      | Medium     |
-| 2550 | Count Collisions of Monkeys on a Polygon       | 30.7%      | Medium     |
-| 3565 | Sequential Grid Path Cover                     | 59.7%      | Medium     |
+| 779  | K-th Symbol in Grammar                         | 48.9%      | Medium     | ✅ 0 ms Beats 100.00%
+| 894  | All Possible Full Binary Trees                 | 82.8%      | Medium     | ✅ 5 ms Beats 33.33%
+| 1545 | Find Kth Bit in Nth Binary String              | 73.7%      | Medium     | ✅ 0 ms Beats 100.00%
+| 1823 | Find the Winner of the Circular Game           | 82.4%      | Medium     | ✅ 0 ms Beats 100.00%
+| 1922 | Count Good Numbers                             | 58.3%      | Medium     | ✅ 1 ms Beats 86.84%
+| 1969 | Minimum Non-Zero Product of the Array Elements | 37.9%      | Medium     | ✅ 0 ms Beats 100.00%
+| 2487 | Remove Nodes From Linked List                  | 75.4%      | Medium     | ✅ 32 ms Beats 31.82% (SELF)
+| 2550 | Count Collisions of Monkeys on a Polygon       | 30.7%      | Medium     | ✅ 1 ms Beats 20.00%
 | 3566 | Partition Array into Two Equal Product Subsets | 35.3%      | Medium     |
-| 3483 | Unique 3-Digit Even Numbers                    | 79.9%      | Medium     |
+
 
 ### Hard (16)
 
 | #    | Problem                                                      | Acceptance | Difficulty |
 | ---- | ------------------------------------------------------------ | ---------- | ---------- |
-| 10   | Regular Expression Matching                                  | 32.1%      | Hard       |
-| 25   | Reverse Nodes in k-Group                                     | 67.6%      | Hard       |
-| 44   | Wildcard Matching                                            | 33.2%      | Hard       |
-| 60   | Permutation Sequence                                         | 54.8%      | Hard       |
-| 224  | Basic Calculator                                             | 47.3%      | Hard       |
+| 10   | Regular Expression Matching                                  | 32.1%      | Hard       | ✅ 1286 ms Beats 5.17%
+| 25   | Reverse Nodes in k-Group                                     | 67.6%      | Hard       | ✅ 0 ms Beats 100.00%
+| 44   | Wildcard Matching                                            | 33.2%      | Hard       | ✅ 32 ms Beats 53.26%
+| 60   | Permutation Sequence                                         | 54.8%      | Hard       | ✅ 1 ms Beats 62.00%
+| 224  | Basic Calculator                                             | 47.3%      | Hard       | ✅ 26 ms Beats 47.34%
 | 233  | Number of Digit One                                          | 40.3%      | Hard       |
 | 248  | Strobogrammatic Number III                                   | 42.7%      | Hard       |
 | 273  | Integer to English Words                                     | 35.4%      | Hard       |
@@ -65,12 +61,10 @@
 | 3782 | Last Remaining Integer After Alternating Deletion Operations | 46.5%      | Hard       |
 
 
-
 Iske 3 important principles hain:
 1. Base Case: Kab recursion ko stop karna hai?
 2. Recursive Case: Problem ko chhota karke khud ko dobara call kaise karna hai?
 3. Trust the Recursive Call: Assume karo ki chhoti problem ka answer recursive call correctly de dega. Tumhe bas us answer ka use karke current problem solve karni hai.
-
 
 
 Recursion identify kaise karein?
@@ -109,3 +103,69 @@ Khud se poochho:
 - Kya eventually base case tak pahunchunga?
 
 ---
+
+## Recursion solve karne ka tumhara new process:
+
+Step 1. Pehle function ka contract samjho
+
+Khud se 3 questions:
+1. Function input mein kya lega?
+2. Smaller problem kaise banegi?
+3. Function return kya karega?
+
+Step 2. Pehle ek recursive path trace karo
+
+Poora recursion tree imagine mat karo.
+
+Sirf ek path follow karo:
+
+Call 1: solve(4)
+         |
+         | pause
+         v
+Call 2: solve(3)
+         |
+         | pause
+         v
+Call 3: solve(2)
+         |
+         | pause
+         v
+Call 4: solve(1)
+         |
+         v
+       Return
+
+
+Step 3. Side-by-side call stack maintain karo
+
+Jab bhi recursive call likho, uska execution record karo.
+
+Example: Find Kth Bit
+Call   Input	Action	    Status
+1	   (4,11)	Call (3,5)	Pause
+2	   (3,5)	Call (2,3)	Pause
+3	   (2,3)	Call (1,1)	Pause
+4	   (1,1)	Return 0	Complete
+
+Ab reverse direction mein trace karo:
+Call	Child return	Current action	Returns
+3	     0	               Invert	     1
+2	     1	               Invert	     0
+1	     0	               Invert	     1
+
+Isse tumhe clearly dikhega ki control kahan pause hua aur kahan resume hua.
+
+EP 11 – Why Print Answer Modulo 10^9+7 | Modular Arithmetic
+EP 54.1 – Binary Exponentiation: Recursive Method
+EP 54.2 – Binary Exponentiation: Iterative Method
+EP 55 – Large Exponentiation using Binary Multiplication
+EP 47 – Binary Numbers and Bits Basics
+EP 48 – Playing with Bits: Set, Unset, Count Bits
+EP 49 – 6 Amazing Bit Manipulation Tricks
+EP 50 – Power of XOR Operator
+EP 51 – What is Bit Masking with Example Question
+EP 52 – How to Generate Subsets using Bit Masking
+EP 65 – Solve These Questions for Good Bit Manipulation Intuition
+
+https://www.youtube.com/playlist?list=PLauivoElc3giVROwL-6g9hO-LlSen_NaV
